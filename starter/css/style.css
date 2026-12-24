@@ -1,1 +1,19 @@
-/* Bài thi CSE122: viết CSS tại đây. */
+
+.TrangChu {
+    color: #08792e !important;
+    border-bottom: 2px solid #08792e !important;
+}
+
+#hero {
+    height: 450px;
+    background-image: url("../assets/images/banner.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+#Text {
+    border-bottom: 2px solid #08792e;
+}
+.GachDuoi {
+    border-bottom: 1px solid white;
+}

@@ -8,40 +8,169 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header id="home">
-        <div class="container">
+    <header id="home" class="bg-white border-bottom py-2">
+        <!-- TODO: Logo, navigation và số lượng trong giỏ -->
+         <div class="conatainer d-flex justify-content-between align-items-center">
             <a href="#home">
-                <img src="assets/images/logo.png" alt="Logo FitLife" height="40">
+                <img src="assets/images/logo.png" width="150">
+            </a>  
+            
+            <ul class="nav">
+                <il class="nav-item">
+                    <a class="nav-link TrangChu fw-bold" href="#home">Trang Chủ</a>
+                </il>
+
+                <il class="nav-item">
+                    <a class="nav-link fw-bold text-dark" href="#catalog">Gói tập</a>
+                </il>
+
+                <il class="nav-item">
+                    <a class="nav-link fw-bold text-dark" href="#contact">Liên hệ</a>
+                </il>
+            </ul>
+
+            <a href="#cart" class="btn btn-outline-secondary btn-md fw-bold">Giỏ hàng
+                <span id="GioHang" class="badge rounded-pill" style="background-color: #08792e">0</span>
             </a>
-            <nav>
-                <a href="#home">Trang chủ</a>
-                <a href="#catalog">Gói tập</a>
-                <a href="#contact">Liên hệ</a>
-                <a href="#cart">Giỏ hàng (<span id="cart-count">0</span>)</a>
-            </nav>
          </div>
+
     </header>
     <main>
-        <section id="hero">
-        <img src="assets/images/banner.jpg" alt="Banner FitLife">
-             <div>
-                <h1>Nâng cao sức khỏe, sống năng động hơn</h1>
-                <p>Gym * Yoga *PT cá nhân</p>
-                <a href="#catalog">xem gói tập</a>
-             </div>
+        <section id="hero" class="d-flex align-item-centre text-white">
+            <!-- TODO: Banner, tiêu đề, mô tả, nút liên kết -->
+            <div class="container">
+                 <h1 class="fw-bold">Nâng cao sức khỏe, sống năng động hơn</h1>
+                <p>Gym · Yoga · PT cá nhân.</p>
+                <a class="btn btn-lg" style="background-color:#08792e">Khám phá gói tập &rarr;</a>
+            </div>
+
         </section>
-        <section id="catalog">
+
+        <section id="catalog" class="py-5">
             <!-- TODO: 3 cards theo mockup.png -->
+            <div class="container">
+                <h2 id="Text" class="fw-bold text-center mb-3">Gói tập nổi bật</h2>
+
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="card h-100">
+                            <img class="card-img-top d-blck mx-auto" src="assets/images/item-01.jpg">
+                            <div class="card-body">
+                                <h5 class="fw-bold text-dark">Gói Gym Cơ Bản</h5>
+                                <p style="color:grey">Tập luyện tại phòng gym hiện đại.</p>
+                                <h5 class="fw-bold" style="color:#08792e">699.000 đ</h5>
+                                <button class="btn btn-sm text-white w-100" style="background-color:#08792e" onclick="addToCart('Gói Gym Cơ Bản', 699000)">+ Thêm vào giỏ</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card h-100">
+                            <img class="card-img-top d-blck mx-auto" src="assets/images/item-02.jpg">
+                            <div class="card-body">
+                                <h5 class="fw-bold text-dark">Gói Yoga Thư Giãn</h5>
+                                <p style="color:grey">Cân bằng cơ thể và giảm căng thẳng.</p>
+                                <h5 class="fw-bold" style="color:#08792e">799.000 đ</h5>
+                                <button class="btn btn-sm text-white w-100" style="background-color:#08792e" onclick="addToCart('Gói Yoga Thư Giãn', 799000)">+ Thêm vào giỏ</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card h-100">
+                            <img class="card-img-top d-blck mx-auto" src="assets/images/item-03.jpg">
+                            <div class="card-body">
+                                <h5 class="fw-bold text-dark">Gói PT Cá Nhân</h5>
+                                <p style="color:grey">Huấn luyện 1:1 theo mục tiêu riêng.</p>
+                                <h5 class="fw-bold" style="color:#08792e">1.990.000 đ</h5>
+                                <button class="btn btn-sm text-white w-100" style="background-color:#08792e" onclick="addToCart('Gói PT Cá Nhân', 1990000)">+ Thêm vào giỏ</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </section>
         <section id="cart">
             <!-- TODO: Bảng giỏ hàng, tổng tiền và nút thao tác -->
+            <div class="container mb-3" style="background-color:rgb(226, 245, 236)">
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="card p-4 h-100">
+                            <h4 class="fw-bold">Giỏ hàng của bạn</h4>
+                            <table class = table align-middle>
+                                <thead>
+                                    <tr>
+                                        <th>Gói tập</th>
+                                        <th>Đơn giá</th>
+                                        <th>Số gói</th>
+                                        <th>Thành tiền</th>
+                                        <th>        </th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="cart-items">
+
+                                </tbody>
+                            </table>
+
+                            <div class="d-flex justify-content-between align-items-center">
+                                <button class="btn btn-outline-secondary btn-md">Xóa giỏ hàng</button>
+                                <div>
+                                    <span class="fw-bold text-dark">Tổng tiền: </span>
+                                    <span class="fw-bold" style="color:#08792e">0 đ</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="card p-4 h-100">
+                            <h4 class="fw-bold">Thông tin đăng ký</h4>
+                            <form id="checkout">
+                                <div class="mb-3">
+                                    <label for="TenKH" class="fw-bold">Họ và tên *</label>
+                                    <input type="text" id="TenKH" class="form-control" placeholder="Nhập họ và tên">
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="email" class="fw-bold">Email *</label>
+                                    <input type="email" id="email" class="form-control" placeholder="name@example.com">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="SDT" class="fw-bold">Số điện thoại *</label>
+                                    <input type="tel" id="SDT" class="form-control" placeholder="Nhập 10 chữ số">
+                                </div>
+
+                                <button class="btn btn-lg text-white w-100" style="background-color:#08792e">Đăng kí</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </section>
-        <section id="checkout">
-            <!-- TODO: Form thông tin khách hàng -->
-        </section>
+
     </main>
-    <footer id="contact">
+    <footer id="contact" style="background-color: #073d31;">
         <!-- TODO: Thương hiệu, liên hệ, CSE122 -->
+        <ul class="container justify-content-between align-items-center text-white d-flex GachDuoi">
+            <il>
+                <h6 class="fw-bold">Fitlife</h6>
+                <p>Gym · Yoga · PT cá nhân.</p>
+            </il>
+
+            <il>
+                <h6 class="fw-bold">Liên kết nhanh</h6>
+                <p>Trang chủ · Gói tập · Liên hệ</p>
+            </il>
+
+            <il>
+                <h6 class="fw-bold">Thông tin liên hệ</h6>
+                <p>Hà Nội, Việt Nam</p>
+            </il>
+        </ul>
+
+        <p class="text-center text-white">2026 Fitlife · CSE122 · Đại học Thủy Lợi</p>
     </footer>
     <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
     <script src="js/app.js"></script>
